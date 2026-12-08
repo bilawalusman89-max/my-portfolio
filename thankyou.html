@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | Bilawal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="visitor-page">
+        <div class="visitor-card">
+
+            <p class="tag">SUCCESSFULLY COMPLETED</p>
+
+            <h1>Thank You! <span>🎉</span></h1>
+
+            <p class="form-description">
+                Welcome to my portfolio. Here is the information
+                you entered:
+            </p>
+
+            <div id="result" class="about-card">
+                Loading your information...
+            </div>
+
+            <a href="index.html" class="btn primary">
+                Back to Homepage
+            </a>
+
+            <a href="visitor.html" class="back-link">
+                Enter Information Again
+            </a>
+
+        </div>
+    </main>
+
+    <script>
+        const savedData = sessionStorage.getItem("visitorInfo");
+        const result = document.getElementById("result");
+
+        if (savedData) {
+            const visitor = JSON.parse(savedData);
+
+            const fields = [
+                ["Name", visitor.name],
+                ["Email", visitor.email],
+                ["Phone", visitor.phone],
+                ["Purpose", visitor.purpose],
+                ["Message", visitor.message]
+            ];
+
+            result.replaceChildren();
+
+            fields.forEach(([label, value]) => {
+                const row = document.createElement("p");
+                const strong = document.createElement("strong");
+
+                strong.textContent = label + ": ";
+                row.append(strong, document.createTextNode(value || "Not provided"));
+
+                result.appendChild(row);
+            });
+        } else {
+            result.textContent = "No visitor information was found.";
+        }
+    </script>
+
+</body>
+</html>
